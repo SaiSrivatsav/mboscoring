@@ -1,0 +1,118 @@
+<mvc:View xmlns:form="sap.ui.layout.form" xmlns:uxap="sap.uxap" controllerName="mboscoring.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <uxap:ObjectPageLayout id="idObjectPage" showFooter="true">
+        <uxap:headerTitle >
+            <uxap:ObjectPageHeader 
+                    objectTitle="MBO Scoring" 
+                    objectSubtitle="Update Employee's MBO Scoring"
+                    objectImageShape="Circle"
+                    isObjectIconAlwaysVisible="true"
+                    isObjectSubtitleAlwaysVisible="true"
+                    isActionAreaAlwaysVisible="true"
+                    isObjectTitleAlwaysVisible="true"
+                    objectImageBackgroundColor="Transparent"
+                    objectImageDensityAware="true"
+                    objectImageURI="sap-icon://end-user-experience-monitoring">
+                    <uxap:actions>
+                        <!-- <uxap:ObjectPageHeaderActionButton text="Edit" type="Neutral"></uxap:ObjectPageHeaderActionButton>
+                        <uxap:ObjectPageHeaderActionButton text="Permission Groups" type="Neutral"></uxap:ObjectPageHeaderActionButton>
+                        <uxap:ObjectPageHeaderActionButton text="Form designer" type="Neutral"></uxap:ObjectPageHeaderActionButton> -->
+                    </uxap:actions>
+            </uxap:ObjectPageHeader>
+        </uxap:headerTitle>
+        <uxap:sections>
+            <uxap:ObjectPageSection title="Employee Information" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection >
+                        <VBox >
+                            <form:SimpleForm id="idEmployeeForm" editable="true" layout="ColumnLayout">
+                                <form:content>
+                                    <Label id="idLab-TerritoryId" text="Territory Id"></Label>
+                                    <ComboBox id="idTerritoryId"></ComboBox>
+
+                                    <Label id="idLab-Position" text="Position"></Label>
+                                    <Text id="idPosition" text="Sales Manager West"></Text>
+
+                                    <Label id="idLab-ParticipantName" text="Participant Name"></Label>
+                                    <Text id="idParticipantName" text="Abhijit Sant"></Text>
+
+                                    <Label id="idLab-TargetComp" text="Target Compensation"></Label>
+                                    <Text id="idTargetComp" text="80,000 $"></Text>
+                                </form:content>
+                            </form:SimpleForm>
+                        </VBox>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="MBO Details" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection >
+                        <VBox >
+                            <Table id="idMBODetailTab">
+                                <headerToolbar>
+                                    <OverflowToolbar >
+                                        <Title text="Objectives( 3 )"></Title>
+                                        <ToolbarSpacer />
+                                        <Button id="idClear" text="Clear all" type="Ghost"></Button>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column >
+                                        <Label text="MBO Objective"></Label>
+                                    </Column>
+                                    <Column >
+                                        <Label text="MBO Weightage"></Label>
+                                    </Column>
+                                    <Column >
+                                        <Label text="Comments"></Label>
+                                    </Column>
+                                    <Column >
+                                        <Label text="MBO Score"></Label>
+                                    </Column>
+                                </columns>
+                                
+                                <noData>
+                                    <IllustratedMessage 
+                                            title="No data" 
+                                            description="Enter a valid territory id to see MBO Details" 
+                                            illustrationType="BeforeSearch"></IllustratedMessage>
+                                </noData>
+
+                                <ColumnListItem >
+                                    <Text text=""></Text>
+                                    <Text text=""></Text>
+                                    <Input ></Input>
+                                    <Input ></Input>
+                                </ColumnListItem>
+                            </Table>
+                        </VBox>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Notifications" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection >
+                        <VBox >
+                            <IllustratedMessage 
+                                    illustrationType="sapIllus-NoActivities"
+                                    title="No data"
+                                    visible="true"
+                                    description="Enter a valid territory id to see the notifications summary">
+                            </IllustratedMessage>
+                        </VBox>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+        <uxap:footer>
+            <OverflowToolbar >
+                <ToolbarSpacer ></ToolbarSpacer>
+                <Button id="idSubmit" text="Submit" type="Emphasized"></Button>
+                <Button id="idCancel" text="Cancel" type="Ghost"></Button>
+            </OverflowToolbar>
+        </uxap:footer>
+    </uxap:ObjectPageLayout>
+</mvc:View>

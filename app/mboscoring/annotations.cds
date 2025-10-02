@@ -1,0 +1,1 @@
+using mboscoring.srv.Mboscoring as service from '../../srv/mboscoring-service';
